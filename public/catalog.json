@@ -1,0 +1,310 @@
+{
+  "merchant": {
+    "id": "rota88-barreiro",
+    "name": "Rota 88 - Barreiro",
+    "document": "",
+    "description": "Pizzas artesanais e hambúrgueres gourmet em Belo Horizonte",
+    "address": {
+      "street": "Rua Servílio de Moro",
+      "number": "176",
+      "district": "Santa Helena (Barreiro)",
+      "city": "Belo Horizonte",
+      "state": "MG",
+      "postalCode": "30590-340"
+    },
+    "phone": "31364632140",
+    "whatsapp": "5531364632140",
+    "deliveryFee": 5.00,
+    "minOrderValue": 20.00,
+    "averageDeliveryTime": 45
+  },
+  "categories": [
+    {
+      "id": "cat-combos",
+      "name": "🔥 Combos",
+      "description": "Combos especiais com desconto",
+      "items": [
+        {
+          "id": "combo-familia-g3",
+          "externalCode": "C001",
+          "name": "Combo Família G3 Burguer + Fritas",
+          "description": "3 hambúrgueres artesanais + porção de fritas família",
+          "price": 115.00,
+          "category": "Combos",
+          "available": true
+        },
+        {
+          "id": "combo-prime-bacon",
+          "externalCode": "C002",
+          "name": "Combo Prime Bacon",
+          "description": "Hambúrguer Prime Bacon + batata + bebida",
+          "price": 47.90,
+          "category": "Combos",
+          "available": true
+        },
+        {
+          "id": "combo-americano",
+          "externalCode": "C003",
+          "name": "Combo Americano",
+          "description": "Burguer Americano + batata + bebida",
+          "price": 45.90,
+          "category": "Combos",
+          "available": true
+        },
+        {
+          "id": "combo-rota88-melt",
+          "externalCode": "C004",
+          "name": "Combo Rota 88 Melt + Fritas",
+          "description": "Rota 88 Melt Burguer + porção de fritas",
+          "price": 35.90,
+          "category": "Combos",
+          "available": true
+        },
+        {
+          "id": "combo-blue-cheese",
+          "externalCode": "C005",
+          "name": "Combo Rota 88 Blue Cheese + Fritas",
+          "description": "Blue Cheese Burguer + porção de fritas",
+          "price": 35.90,
+          "category": "Combos",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "cat-burgers",
+      "name": "🍔 Hambúrgueres Artesanais",
+      "description": "Hambúrgueres artesanais premium",
+      "items": [
+        {
+          "id": "burguer-blue-cheese",
+          "externalCode": "B001",
+          "name": "Burguer Rota 88 Blue Cheese",
+          "description": "Blend artesanal, queijo blue cheese, alface, tomate",
+          "price": 39.90,
+          "category": "Hambúrgueres",
+          "available": true
+        },
+        {
+          "id": "prime-bacon",
+          "externalCode": "B002",
+          "name": "Prime Bacon",
+          "description": "Blend premium com bacon crocante e queijo cheddar",
+          "price": 36.90,
+          "category": "Hambúrgueres",
+          "available": true
+        },
+        {
+          "id": "burguer-americano",
+          "externalCode": "B003",
+          "name": "Burger Americano",
+          "description": "Smash burger estilo americano com cheddar derretido",
+          "price": 36.90,
+          "category": "Hambúrgueres",
+          "available": true
+        },
+        {
+          "id": "rota88-melt",
+          "externalCode": "B004",
+          "name": "Rota 88 Melt",
+          "description": "Blend especial com queijo melt e molho da casa",
+          "price": 33.90,
+          "category": "Hambúrgueres",
+          "available": true
+        },
+        {
+          "id": "onion-bacon",
+          "externalCode": "B005",
+          "name": "Rota 88 Onion Bacon",
+          "description": "Blend com cebola caramelizada e bacon crocante",
+          "price": 36.90,
+          "category": "Hambúrgueres",
+          "available": true
+        },
+        {
+          "id": "da-canastra",
+          "externalCode": "B006",
+          "name": "Da Canastra",
+          "description": "Blend com queijo Canastra artesanal de Minas",
+          "price": 36.90,
+          "category": "Hambúrgueres",
+          "available": true
+        },
+        {
+          "id": "rota88-kids",
+          "externalCode": "B007",
+          "name": "Rota 88 Kids",
+          "description": "Mini hambúrguer especial para os pequenos",
+          "price": 24.90,
+          "category": "Hambúrgueres",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "cat-pizzas",
+      "name": "🍕 Pizzas",
+      "description": "Pizzas artesanais com ingredientes selecionados",
+      "items": [
+        {
+          "id": "pizza-gigante-calabresa",
+          "externalCode": "P001",
+          "name": "Calabresa Gigante (8 Fatias)",
+          "description": "Pizza gigante de calabresa com cebola e azeitona",
+          "price": 57.90,
+          "category": "Pizzas",
+          "available": true
+        },
+        {
+          "id": "pizza-gigante",
+          "externalCode": "P002",
+          "name": "Pizza Gigante (8 Fatias)",
+          "description": "Pizza gigante 35cm, escolha seu sabor",
+          "price": 66.90,
+          "category": "Pizzas",
+          "available": true
+        },
+        {
+          "id": "pizza-pequena",
+          "externalCode": "P003",
+          "name": "Pizza Pequena (4 Fatias)",
+          "description": "Pizza individual 25cm, escolha seu sabor",
+          "price": 49.90,
+          "category": "Pizzas",
+          "available": true
+        },
+        {
+          "id": "pizza-grande",
+          "externalCode": "P004",
+          "name": "Pizza Grande (6 Fatias)",
+          "description": "Pizza 30cm, escolha seu sabor",
+          "price": 55.90,
+          "category": "Pizzas",
+          "available": true
+        },
+        {
+          "id": "pizza-imperial",
+          "externalCode": "P005",
+          "name": "Imperial",
+          "description": "Pizza exclusiva com ingredientes premium da casa",
+          "price": 89.90,
+          "category": "Pizzas",
+          "available": true
+        },
+        {
+          "id": "pizza-pepperoni",
+          "externalCode": "P006",
+          "name": "Pepperoni",
+          "description": "Pizza especial recheada de pepperoni selecionado",
+          "price": 89.90,
+          "category": "Pizzas",
+          "available": true
+        },
+        {
+          "id": "pizza-sertaneja",
+          "externalCode": "P007",
+          "name": "Sertaneja (Carne Sol)",
+          "description": "Pizza com carne de sol, queijo coalho e cebola",
+          "price": 89.90,
+          "category": "Pizzas",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "cat-ofertas",
+      "name": "⚡ Ofertas Imperdíveis",
+      "description": "Promoções e combos especiais",
+      "items": [
+        {
+          "id": "oferta-gigante-coca",
+          "externalCode": "O001",
+          "name": "Pizza Gigante + Coca 2L",
+          "description": "Pizza gigante 8 fatias + Coca-Cola 2 litros",
+          "price": 83.90,
+          "category": "Ofertas",
+          "available": true
+        },
+        {
+          "id": "oferta-combo-galera",
+          "externalCode": "O002",
+          "name": "Combo Galera (2 Pizzas Grandes)",
+          "description": "Duas pizzas grandes de 6 fatias cada",
+          "price": 189.00,
+          "category": "Ofertas",
+          "available": true
+        },
+        {
+          "id": "oferta-festa-casa",
+          "externalCode": "O003",
+          "name": "Festa Em Casa (Pague 2 Leve 3)",
+          "description": "3 pizzas de 8 fatias 35cm pelo preço de 2",
+          "price": 153.80,
+          "category": "Ofertas",
+          "available": true
+        },
+        {
+          "id": "oferta-gigante-catupiry",
+          "externalCode": "O004",
+          "name": "Pizza Gigante + Borda de Catupiry",
+          "description": "Pizza gigante 8 fatias com borda recheada de catupiry",
+          "price": 82.90,
+          "category": "Ofertas",
+          "available": true
+        },
+        {
+          "id": "oferta-grande-guarana",
+          "externalCode": "O005",
+          "name": "Pizza Grande + Guaraná Antarctica 2L",
+          "description": "Pizza grande 6 fatias + Guaraná Antarctica 2 litros",
+          "price": 79.90,
+          "category": "Ofertas",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "cat-bebidas",
+      "name": "🥤 Bebidas",
+      "description": "Bebidas geladas para acompanhar",
+      "items": [
+        {
+          "id": "refri-600ml",
+          "externalCode": "D001",
+          "name": "Refrigerante 600ml",
+          "description": "Coca-Cola, Guaraná, Sprite (gelado)",
+          "price": 8.00,
+          "category": "Bebidas",
+          "available": true
+        },
+        {
+          "id": "refri-lata",
+          "externalCode": "D002",
+          "name": "Refrigerante Lata 350ml",
+          "description": "Coca-Cola, Guaraná, Sprite (gelado)",
+          "price": 6.00,
+          "category": "Bebidas",
+          "available": true
+        },
+        {
+          "id": "agua",
+          "externalCode": "D003",
+          "name": "Água Mineral 500ml",
+          "description": "Água mineral sem gás gelada",
+          "price": 4.00,
+          "category": "Bebidas",
+          "available": true
+        },
+        {
+          "id": "suco",
+          "externalCode": "D004",
+          "name": "Suco Natural",
+          "description": "Suco natural de laranja, limão ou maracujá",
+          "price": 9.00,
+          "category": "Bebidas",
+          "available": true
+        }
+      ]
+    }
+  ]
+}

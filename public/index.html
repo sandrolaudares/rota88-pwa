@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a1a1a" />
+  <meta name="description" content="Rota 88 Barreiro - Peça sua pizza online" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Rota 88" />
+  <title>Rota 88 - Barreiro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Logo como favicon inline -->
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0QA/wD/AP+gvaeTAAAAB3RJTUUH5gEeBgwqpFpRLAAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMi0wMS0zMFQwNjoxMjo0MiswMDowMJ+UuugAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjItMDEtMzBUMDY6MTI6NDIrMDA6MDDuyQJUAAAA..." />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     TELA 1: HOME - PIZZA PANIC
+══════════════════════════════════════════ -->
+<div id="homeScreen" class="screen active">
+  <div class="home-container">
+
+    <!-- Header Rota 88 -->
+    <header class="home-header">
+      <div class="logo-wrapper">
+        <img id="brandLogo" src="https://www.genspark.ai/api/files/s/cwjuZruw" alt="Rota 88" class="brand-logo" onerror="this.style.display='none';document.getElementById('brandLogoFallback').style.display='flex'" />
+        <div id="brandLogoFallback" class="brand-logo-fallback" style="display:none">
+          <span class="brand-r">R</span><span class="brand-88">88</span>
+        </div>
+      </div>
+      <div class="header-info">
+        <h1 class="brand-name">ROTA 88</h1>
+        <p class="brand-sub">Barreiro · Belo Horizonte</p>
+        <div id="apiStatusBadge" class="api-badge connecting">
+          <span class="badge-dot"></span>
+          <span class="badge-text">Conectando...</span>
+        </div>
+      </div>
+      <button class="cart-btn" onclick="App.goToCart()" aria-label="Carrinho">
+        <span class="cart-icon">🛒</span>
+        <span id="cartCount" class="cart-count hidden">0</span>
+      </button>
+    </header>
+
+    <!-- Botão PIZZA PANIC -->
+    <section class="panic-section">
+      <div id="favoritePreview" class="favorite-preview hidden">
+        <p class="favorite-label">⭐ Seu Pedido Favorito</p>
+        <p id="favoriteItems" class="favorite-items"></p>
+        <p id="favoriteTotalDisplay" class="favorite-total"></p>
+      </div>
+
+      <button id="panicBtn" class="panic-button" onclick="App.handlePanicButton()">
+        <div class="panic-inner">
+          <img id="panicLogo" src="https://www.genspark.ai/api/files/s/cwjuZruw" alt="Rota 88" class="panic-logo" onerror="this.style.display='none';document.getElementById('panicLogoEmoji').style.display='block'" />
+          <span id="panicLogoEmoji" class="panic-logo-emoji" style="display:none">🍕</span>
+          <div class="panic-text">
+            <span class="panic-title">PIZZA PANIC</span>
+            <span class="panic-subtitle" id="panicSubtitle">Toque para pedir!</span>
+          </div>
+        </div>
+        <div class="panic-ripple"></div>
+      </button>
+
+      <p class="panic-hint" id="panicHint">
+        Monte seu pedido favorito no carrinho e salve aqui ⚡
+      </p>
+    </section>
+
+    <!-- Menu rápido -->
+    <section class="quick-nav">
+      <button class="nav-card" onclick="App.goToMenu()">
+        <span class="nav-icon">🍽️</span>
+        <span class="nav-label">Ver Cardápio</span>
+        <span class="nav-arrow">›</span>
+      </button>
+      <button class="nav-card" onclick="App.goToCart()">
+        <span class="nav-icon">🛒</span>
+        <span class="nav-label">Meu Carrinho</span>
+        <span class="nav-arrow">›</span>
+      </button>
+    </section>
+
+    <!-- Info do estabelecimento -->
+    <footer class="home-footer">
+      <div class="footer-info">
+        <span>📍 Rua Servílio de Moro, 176 · Barreiro</span>
+        <span>📞 (31) 3646-3214</span>
+        <span>🚚 Entrega: R$ 5,00</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TELA 2: CARDÁPIO
+══════════════════════════════════════════ -->
+<div id="menuScreen" class="screen">
+  <div class="menu-container">
+
+    <header class="menu-header">
+      <button class="back-btn" onclick="App.goHome()">‹</button>
+      <h2>Cardápio</h2>
+      <button class="cart-btn" onclick="App.goToCart()" aria-label="Carrinho">
+        <span class="cart-icon">🛒</span>
+        <span id="cartCount2" class="cart-count hidden">0</span>
+      </button>
+    </header>
+
+    <!-- Barra de busca -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="🔍 Buscar no cardápio..." oninput="App.filterMenu(this.value)" />
+    </div>
+
+    <!-- Categorias (tabs) -->
+    <div id="categoryTabs" class="category-tabs"></div>
+
+    <!-- Lista de itens -->
+    <div id="menuItems" class="menu-items">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Carregando cardápio...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TELA 3: CARRINHO
+══════════════════════════════════════════ -->
+<div id="cartScreen" class="screen">
+  <div class="cart-container">
+
+    <header class="cart-header">
+      <button class="back-btn" onclick="App.goBack()">‹</button>
+      <h2>Meu Carrinho</h2>
+      <button class="clear-cart-btn" onclick="App.clearCart()">Limpar</button>
+    </header>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div id="cartEmpty" class="cart-empty hidden">
+      <div class="empty-icon">🛒</div>
+      <h3>Carrinho vazio</h3>
+      <p>Adicione itens do cardápio para fazer seu pedido</p>
+      <button class="btn-primary" onclick="App.goToMenu()">Ver Cardápio</button>
+    </div>
+
+    <div id="cartSummary" class="cart-summary hidden">
+      <!-- Resumo dos valores -->
+      <div class="summary-rows">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotalValue">R$ 0,00</span>
+        </div>
+        <div class="summary-row">
+          <span>Taxa de entrega</span>
+          <span id="deliveryFeeValue">R$ 5,00</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span id="totalValue">R$ 0,00</span>
+        </div>
+      </div>
+
+      <!-- Salvar como favorito -->
+      <button class="btn-favorite" onclick="App.saveFavorite()">
+        ⭐ Salvar como Pedido Favorito
+      </button>
+
+      <!-- Botão confirmar -->
+      <button class="btn-order" onclick="App.goToCheckout()">
+        🛵 Confirmar Pedido
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TELA 4: CHECKOUT / DADOS DO PEDIDO
+══════════════════════════════════════════ -->
+<div id="checkoutScreen" class="screen">
+  <div class="checkout-container">
+
+    <header class="checkout-header">
+      <button class="back-btn" onclick="App.goToCart()">‹</button>
+      <h2>Finalizar Pedido</h2>
+    </header>
+
+    <form id="checkoutForm" onsubmit="App.submitOrder(event)" class="checkout-form">
+
+      <!-- Dados do cliente -->
+      <section class="form-section">
+        <h3>👤 Seus Dados</h3>
+        <div class="form-group">
+          <label for="customerName">Nome completo *</label>
+          <input type="text" id="customerName" placeholder="Seu nome" required autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">Telefone / WhatsApp *</label>
+          <input type="tel" id="customerPhone" placeholder="(31) 99999-9999" required autocomplete="tel" />
+        </div>
+      </section>
+
+      <!-- Endereço de entrega -->
+      <section class="form-section">
+        <h3>📍 Endereço de Entrega</h3>
+        <div class="form-row">
+          <div class="form-group flex-2">
+            <label for="street">Rua / Av. *</label>
+            <input type="text" id="street" placeholder="Rua dos Andradas" required />
+          </div>
+          <div class="form-group flex-1">
+            <label for="number">Número *</label>
+            <input type="text" id="number" placeholder="123" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="complement">Complemento</label>
+          <input type="text" id="complement" placeholder="Apto 201, Casa B..." />
+        </div>
+        <div class="form-row">
+          <div class="form-group flex-2">
+            <label for="district">Bairro *</label>
+            <input type="text" id="district" placeholder="Barreiro" required />
+          </div>
+          <div class="form-group flex-1">
+            <label for="zipCode">CEP</label>
+            <input type="text" id="zipCode" placeholder="30590-340" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reference">Ponto de referência</label>
+          <input type="text" id="reference" placeholder="Próximo ao mercado..." />
+        </div>
+      </section>
+
+      <!-- Forma de pagamento -->
+      <section class="form-section">
+        <h3>💳 Pagamento na Entrega</h3>
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="payment" value="CASH" checked />
+            <span class="payment-label">💵 Dinheiro</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="CREDIT" />
+            <span class="payment-label">💳 Cartão de Crédito</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="DEBIT" />
+            <span class="payment-label">💳 Cartão de Débito</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="PIX" />
+            <span class="payment-label">⚡ Pix</span>
+          </label>
+        </div>
+
+        <div id="changeSection" class="form-group">
+          <label for="changeFor">Troco para quanto?</label>
+          <input type="number" id="changeFor" placeholder="Ex: 100" min="0" step="0.01" />
+        </div>
+      </section>
+
+      <!-- Observações -->
+      <section class="form-section">
+        <h3>📝 Observações</h3>
+        <div class="form-group">
+          <textarea id="orderNotes" rows="3" placeholder="Observações gerais do pedido..."></textarea>
+        </div>
+      </section>
+
+      <!-- Resumo do pedido -->
+      <section class="form-section order-summary">
+        <h3>🧾 Resumo</h3>
+        <div id="checkoutSummaryItems" class="summary-items"></div>
+        <div class="summary-totals">
+          <div class="summary-row"><span>Subtotal</span><span id="checkoutSubtotal"></span></div>
+          <div class="summary-row"><span>Entrega</span><span>R$ 5,00</span></div>
+          <div class="summary-row total-row"><span>Total</span><span id="checkoutTotal"></span></div>
+        </div>
+      </section>
+
+      <button type="submit" class="btn-submit-order" id="submitOrderBtn">
+        <span id="submitBtnText">🚀 Enviar Pedido para a Saipos</span>
+        <span id="submitBtnLoading" style="display:none">⏳ Enviando...</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL: SUCESSO DO PEDIDO
+══════════════════════════════════════════ -->
+<div id="successModal" class="modal hidden">
+  <div class="modal-backdrop" onclick="App.closeModal()"></div>
+  <div class="modal-card success-modal">
+    <div class="success-icon">✅</div>
+    <h2>Pedido Enviado!</h2>
+    <p id="successMessage">Seu pedido foi enviado para a cozinha!</p>
+    <div id="orderIdDisplay" class="order-id"></div>
+    <div class="success-actions">
+      <button class="btn-whatsapp" onclick="App.sendWhatsApp()">
+        💬 Acompanhar no WhatsApp
+      </button>
+      <button class="btn-primary" onclick="App.closeModal()">
+        🏠 Voltar ao Início
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL: ERRO
+══════════════════════════════════════════ -->
+<div id="errorModal" class="modal hidden">
+  <div class="modal-backdrop" onclick="App.closeErrorModal()"></div>
+  <div class="modal-card error-modal">
+    <div class="error-icon">❌</div>
+    <h2>Ops! Algo deu errado</h2>
+    <p id="errorMessage">Erro ao enviar o pedido.</p>
+    <div class="error-actions">
+      <button class="btn-whatsapp" onclick="App.sendWhatsApp()">
+        💬 Pedir pelo WhatsApp
+      </button>
+      <button class="btn-secondary" onclick="App.closeErrorModal()">
+        Tentar novamente
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TOAST DE NOTIFICAÇÕES
+══════════════════════════════════════════ -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

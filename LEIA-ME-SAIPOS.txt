@@ -1,0 +1,196 @@
+══════════════════════════════════════════════════════
+🍕 ROTA 88 BARREIRO - PWA + SAIPOS ORDER API
+   VERSÃO 5.0 | Integração Open Delivery / Saipos
+══════════════════════════════════════════════════════
+
+📦 NOVO NESTA VERSÃO:
+✅ Integração com Saipos Order API (padrão Open Delivery)
+✅ Backend Node.js como proxy seguro
+✅ Pedidos enviados diretamente ao PDV Saipos em tempo real
+✅ Sem Stripe - pagamento na entrega (Dinheiro, Cartão, Pix)
+✅ Fallback automático para WhatsApp em caso de erro
+✅ Status de conexão em tempo real no app
+
+══════════════════════════════════════════════════════
+📂 ESTRUTURA DO PROJETO
+══════════════════════════════════════════════════════
+
+rota88-saipos/
+│
+├── server.js           ← BACKEND: proxy Saipos Order API
+├── package.json        ← Dependências Node.js
+├── .env.example        ← Modelo de configuração (COPIE PARA .env)
+├── catalog.json        ← Cardápio (backup local)
+├── .gitignore
+│
+└── public/             ← PWA (servido pelo Express)
+    ├── index.html      ← Interface completa
+    ├── styles.css      ← Design Rota 88 (dourado + preto)
+    ├── app.js          ← Lógica do app + chamadas API
+    ├── manifest.json   ← Config PWA instalável
+    ├── sw.js           ← Service Worker (offline)
+    └── catalog.json    ← Cardápio local (fallback)
+
+══════════════════════════════════════════════════════
+🚀 COMO USAR - PASSO A PASSO
+══════════════════════════════════════════════════════
+
+────────────────────────────────────────
+PASSO 1: INSTALAR DEPENDÊNCIAS
+────────────────────────────────────────
+npm install
+
+────────────────────────────────────────
+PASSO 2: OBTER CREDENCIAIS SAIPOS
+────────────────────────────────────────
+Para obter o idPartner e secret da Saipos:
+
+Opção A - Contatar o suporte Saipos:
+   📧 Email: suporte@saipos.com
+   📞 Tel: (11) 3500-8282
+   💬 Chat: saipos.com → "Fale Conosco"
+   → Solicite "acesso à API de pedidos externos"
+   → Eles fornecerão: idPartner + secret
+
+Opção B - Painel da Saipos:
+   1. Acesse app.saipos.com
+   2. Vá em: Configurações → Integrações → API
+   3. Gere as credenciais de parceiro
+
+────────────────────────────────────────
+PASSO 3: CONFIGURAR O .ENV
+────────────────────────────────────────
+cp .env.example .env
+
+Edite o arquivo .env e preencha:
+   SAIPOS_MODE=homolog          (use 'production' no site real)
+   SAIPOS_ID_PARTNER=...        (obtenha com a Saipos)
+   SAIPOS_SECRET=...            (obtenha com a Saipos)
+   SAIPOS_MERCHANT_ID=...       (ID do restaurante no painel Saipos)
+
+────────────────────────────────────────
+PASSO 4: INICIAR O SERVIDOR
+────────────────────────────────────────
+node server.js
+
+Você verá:
+   🚀 Servidor rodando em: http://localhost:3000
+   📋 Modo Saipos: homolog
+   🔑 Credenciais: ✅ Configuradas
+
+────────────────────────────────────────
+PASSO 5: TESTAR O APP
+────────────────────────────────────────
+Abra no navegador: http://localhost:3000
+
+Teste o pedido:
+1. Toque no cardápio → adicione itens
+2. Vá ao carrinho → confirme
+3. Preencha endereço e dados
+4. Clique "Enviar Pedido para a Saipos"
+5. Verifique no PDV Saipos → pedido aparece!
+
+══════════════════════════════════════════════════════
+🔧 MODO DEMO (sem credenciais)
+══════════════════════════════════════════════════════
+
+Se você NÃO configurou o .env ainda, o app roda em
+MODO DEMO automaticamente:
+- O pedido é simulado (não vai para o PDV)
+- Você pode testar toda a interface
+- O badge mostrará "⚠️ Modo Demo"
+- O fallback WhatsApp sempre funciona
+
+══════════════════════════════════════════════════════
+🌐 COMO PUBLICAR ONLINE
+══════════════════════════════════════════════════════
+
+O projeto inteiro (frontend + backend) pode ser
+publicado em serviços gratuitos:
+
+🔷 RENDER (Recomendado - GRÁTIS):
+   1. Crie conta em render.com
+   2. New → Web Service → Upload pasta
+   3. Build Command: npm install
+   4. Start Command: node server.js
+   5. Adicione as variáveis de ambiente (.env)
+   6. Deploy! URL gerada automaticamente.
+
+🔷 RAILWAY:
+   1. Crie conta em railway.app
+   2. New Project → Deploy from GitHub
+   3. Configure variáveis de ambiente
+   4. Deploy automático!
+
+🔷 HEROKU:
+   1. Crie conta em heroku.com
+   2. heroku create rota88-barreiro
+   3. heroku config:set SAIPOS_ID_PARTNER=...
+   4. git push heroku main
+
+══════════════════════════════════════════════════════
+📡 ENDPOINTS DO SERVIDOR
+══════════════════════════════════════════════════════
+
+GET  /api/status         → Status da conexão com Saipos
+POST /api/auth/test      → Testa as credenciais
+GET  /api/catalog        → Cardápio (Saipos ou local)
+POST /api/orders         → Criar pedido → Saipos PDV
+GET  /api/orders/:id     → Status de um pedido
+POST /api/opendelivery/orders → Formato Open Delivery padrão
+
+══════════════════════════════════════════════════════
+🍕 FLUXO DO PEDIDO
+══════════════════════════════════════════════════════
+
+Cliente no PWA
+    ↓ (adiciona itens, preenche dados)
+    ↓
+POST /api/orders (servidor Node.js)
+    ↓ (autentica com idPartner + secret)
+    ↓
+Saipos Order API → Token JWT
+    ↓
+POST https://order-api.saipos.com/orders
+    ↓
+📱 PDV Saipos (na pizzaria) → Pedido aparece!
+    ↓
+Cozinha recebe e prepara 🍕
+    ↓
+Entregador leva para o cliente 🛵
+
+══════════════════════════════════════════════════════
+💳 FORMAS DE PAGAMENTO (na entrega)
+══════════════════════════════════════════════════════
+
+✅ Dinheiro (com campo de troco)
+✅ Cartão de Crédito
+✅ Cartão de Débito
+✅ Pix
+
+══════════════════════════════════════════════════════
+📞 SUPORTE SAIPOS
+══════════════════════════════════════════════════════
+
+Para obter as credenciais de API:
+   🌐 saipos.com
+   📧 suporte@saipos.com
+   📞 (11) 3500-8282
+   💬 Chat no site
+
+Mencione que quer integrar um "cardápio digital externo"
+via "Order API" / "Open Delivery" para receber pedidos
+diretamente no PDV.
+
+══════════════════════════════════════════════════════
+🏪 DADOS DO ESTABELECIMENTO
+══════════════════════════════════════════════════════
+
+Nome:     Rota 88 - Barreiro
+Endereço: Rua Servílio de Moro, 176 - Santa Helena
+Cidade:   Belo Horizonte/MG
+WhatsApp: (31) 3646-3214
+Entrega:  R$ 5,00
+Mínimo:   R$ 20,00
+
+══════════════════════════════════════════════════════
