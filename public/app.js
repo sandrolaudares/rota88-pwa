@@ -219,19 +219,27 @@ function renderMenuItems(categoryId = 'all') {
     html += `<div class="category-group"><div class="category-title">${esc(cat.name)}</div>`;
 
     items.forEach(item => {
-      // ✅ CORREÇÃO: usa data-item-id no botão — sem JSON inline no HTML
+      const thumbHtml = item.image
+        ? `<div class="item-thumb"><img src="${esc(item.image)}" alt="${esc(item.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=item-thumb-placeholder>🍽️</div>'"/></div>`
+        : `<div class="item-thumb"><div class="item-thumb-placeholder">🍽️</div></div>`;
+
       html += `
         <div class="item-card">
-          <div class="item-info">
-            <div class="item-name">${esc(item.name)}</div>
-            ${item.description ? `<div class="item-desc">${esc(item.description)}</div>` : ''}
-            <div class="item-price">${fmtBRL(item.price)}</div>
+          ${thumbHtml}
+          <div class="item-body">
+            <div class="item-info">
+              <div class="item-name">${esc(item.name)}</div>
+              ${item.description ? `<div class="item-desc">${esc(item.description)}</div>` : ''}
+            </div>
+            <div class="item-bottom">
+              <div class="item-price">${fmtBRL(item.price)}</div>
+              <button
+                class="item-add-btn"
+                data-item-id="${esc(item.id)}"
+                aria-label="Adicionar ${esc(item.name)}"
+              >+</button>
+            </div>
           </div>
-          <button
-            class="item-add-btn"
-            data-item-id="${esc(item.id)}"
-            aria-label="Adicionar ${esc(item.name)}"
-          >+</button>
         </div>`;
     });
 
@@ -532,42 +540,42 @@ function sendWhatsApp() {
 function getEmbeddedCatalog() {
   return [
     { id:'cat-combos', name:'🔥 Combos', items:[
-      {id:'combo-familia-g3',   externalCode:'C001', name:'Combo Família G3 Burguer + Fritas', description:'3 hambúrgueres artesanais + porção de fritas família', price:115.00, available:true},
-      {id:'combo-prime-bacon',  externalCode:'C002', name:'Combo Prime Bacon',                  description:'Hambúrguer Prime Bacon + batata + bebida',            price:47.90,  available:true},
-      {id:'combo-americano',    externalCode:'C003', name:'Combo Americano',                    description:'Burguer Americano + batata + bebida',                 price:45.90,  available:true},
-      {id:'combo-rota88-melt',  externalCode:'C004', name:'Combo Rota 88 Melt + Fritas',        description:'Rota 88 Melt Burguer + porção de fritas',             price:35.90,  available:true},
-      {id:'combo-blue-cheese',  externalCode:'C005', name:'Combo Rota 88 Blue Cheese + Fritas', description:'Blue Cheese Burguer + porção de fritas',              price:35.90,  available:true},
+      {id:'combo-familia-g3',   externalCode:'C001', name:'Combo Família G3 Burguer + Fritas', description:'3 hambúrgueres artesanais + porção de fritas família', price:115.00, available:true, image:'https://anotaai.s3.us-west-2.amazonaws.com/produtos/Combo%20Fam%C3%ADlia%20%283%20Burguers%20%2B%203%20Fritas%20%2B%20Refri%291678214640660blob'},
+      {id:'combo-prime-bacon',  externalCode:'C002', name:'Combo Prime Bacon',                  description:'Hambúrguer Prime Bacon + batata + bebida',            price:47.90,  available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/-1726181245075blob'},
+      {id:'combo-americano',    externalCode:'C003', name:'Combo Americano',                    description:'Burguer Americano + batata + bebida',                 price:45.90,  available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/-1726181323758blob'},
+      {id:'combo-rota88-melt',  externalCode:'C004', name:'Combo Rota 88 Melt + Fritas',        description:'Rota 88 Melt Burguer + porção de fritas',             price:35.90,  available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/-1726181303812blob'},
+      {id:'combo-blue-cheese',  externalCode:'C005', name:'Combo Rota 88 Blue Cheese + Fritas', description:'Blue Cheese Burguer + porção de fritas',              price:35.90,  available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/-1726181271721blob'},
     ]},
     { id:'cat-burgers', name:'🍔 Hambúrgueres Artesanais', items:[
-      {id:'burguer-blue-cheese',externalCode:'B001', name:'Burguer Rota 88 Blue Cheese',  description:'Blend artesanal, queijo blue cheese, alface, tomate',      price:39.90, available:true},
-      {id:'prime-bacon',        externalCode:'B002', name:'Prime Bacon',                  description:'Blend premium com bacon crocante e queijo cheddar',         price:36.90, available:true},
-      {id:'burguer-americano',  externalCode:'B003', name:'Burger Americano',             description:'Smash burger estilo americano com cheddar derretido',       price:36.90, available:true},
-      {id:'rota88-melt',        externalCode:'B004', name:'Rota 88 Melt',                 description:'Blend especial com queijo melt e molho da casa',            price:33.90, available:true},
-      {id:'onion-bacon',        externalCode:'B005', name:'Rota 88 Onion Bacon',          description:'Blend com cebola caramelizada e bacon crocante',            price:36.90, available:true},
-      {id:'da-canastra',        externalCode:'B006', name:'Da Canastra',                  description:'Blend com queijo Canastra artesanal de Minas',              price:36.90, available:true},
-      {id:'rota88-kids',        externalCode:'B007', name:'Rota 88 Kids',                 description:'Mini hambúrguer especial para os pequenos',                 price:24.90, available:true},
+      {id:'burguer-blue-cheese',externalCode:'B001', name:'Burguer Rota 88 Blue Cheese',  description:'Blend artesanal, queijo blue cheese, alface, tomate',      price:39.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/-1726181552397blob'},
+      {id:'prime-bacon',        externalCode:'B002', name:'Prime Bacon',                  description:'Blend premium com bacon crocante e queijo cheddar',         price:36.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/-1726181543960blob'},
+      {id:'burguer-americano',  externalCode:'B003', name:'Burger Americano',             description:'Smash burger estilo americano com cheddar derretido',       price:36.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/-1726181538338blob'},
+      {id:'rota88-melt',        externalCode:'B004', name:'Rota 88 Melt',                 description:'Blend especial com queijo melt e molho da casa',            price:33.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/-1726181527640blob'},
+      {id:'onion-bacon',        externalCode:'B005', name:'Rota 88 Onion Bacon',          description:'Blend com cebola caramelizada e bacon crocante',            price:36.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/-1726181578672blob'},
+      {id:'da-canastra',        externalCode:'B006', name:'Da Canastra',                  description:'Blend com queijo Canastra artesanal de Minas',              price:36.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/-1726181534146blob'},
+      {id:'rota88-kids',        externalCode:'B007', name:'Rota 88 Kids',                 description:'Mini hambúrguer especial para os pequenos',                 price:24.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/-1726181613667blob'},
     ]},
     { id:'cat-pizzas', name:'🍕 Pizzas', items:[
-      {id:'pizza-gigante-calabresa',externalCode:'P001', name:'Calabresa Gigante (8 Fatias)', description:'Pizza gigante de calabresa com cebola e azeitona',      price:57.90, available:true},
-      {id:'pizza-gigante',          externalCode:'P002', name:'Pizza Gigante (8 Fatias)',     description:'Pizza gigante 35cm, escolha seu sabor',                 price:66.90, available:true},
-      {id:'pizza-pequena',          externalCode:'P003', name:'Pizza Pequena (4 Fatias)',     description:'Pizza individual 25cm, escolha seu sabor',              price:49.90, available:true},
-      {id:'pizza-grande',           externalCode:'P004', name:'Pizza Grande (6 Fatias)',      description:'Pizza 30cm, escolha seu sabor',                         price:55.90, available:true},
-      {id:'pizza-imperial',         externalCode:'P005', name:'Imperial',                     description:'Pizza exclusiva com ingredientes premium da casa',       price:89.90, available:true},
-      {id:'pizza-pepperoni',        externalCode:'P006', name:'Pepperoni',                    description:'Pizza especial recheada de pepperoni selecionado',       price:89.90, available:true},
-      {id:'pizza-sertaneja',        externalCode:'P007', name:'Sertaneja (Carne Sol)',         description:'Pizza com carne de sol, queijo coalho e cebola',        price:89.90, available:true},
+      {id:'pizza-gigante-calabresa',externalCode:'P001', name:'Calabresa Gigante (8 Fatias)', description:'Pizza gigante de calabresa com cebola e azeitona',      price:57.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/6408d0e00295da74f7a8f44f/6408d0e00295da0de9a8f49d-1690825927009blob'},
+      {id:'pizza-gigante',          externalCode:'P002', name:'Pizza Gigante (8 Fatias)',     description:'Pizza gigante 35cm, escolha seu sabor',                 price:66.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/6408d0e00295da1326a8f456/6408d0e00295da10b8a8f4a1-1690826012996blob'},
+      {id:'pizza-pequena',          externalCode:'P003', name:'Pizza Pequena (4 Fatias)',     description:'Pizza individual 25cm, escolha seu sabor',              price:49.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/6408d0e00295da1326a8f456/6408d0e00295da4a7ea8f4a4-1690826038801blob'},
+      {id:'pizza-grande',           externalCode:'P004', name:'Pizza Grande (6 Fatias)',      description:'Pizza 30cm, escolha seu sabor',                         price:55.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/6408d0e00295da1326a8f456/6408d0e00295da6472a8f4a2-1690825988331blob'},
+      {id:'pizza-imperial',         externalCode:'P005', name:'Imperial',                     description:'Pizza exclusiva com ingredientes premium da casa',       price:89.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/6408d0e00295da5f5aa8f461/6408d0e00295da95eaa8f4a7-1690826076274blob'},
+      {id:'pizza-pepperoni',        externalCode:'P006', name:'Pepperoni',                    description:'Pizza especial recheada de pepperoni selecionado',       price:89.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/6408d0e00295da5f5aa8f461/6408d0e00295da1c58a8f4a3-1690826090459blob'},
+      {id:'pizza-sertaneja',        externalCode:'P007', name:'Sertaneja (Carne Sol)',         description:'Pizza com carne de sol, queijo coalho e cebola',        price:89.90, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/6408d0e00295da5f5aa8f461/6408d0e00295dadd5ea8f4a6-1690826101831blob'},
     ]},
     { id:'cat-ofertas', name:'⚡ Ofertas', items:[
-      {id:'oferta-gigante-coca',    externalCode:'O001', name:'Pizza Gigante + Coca 2L',             description:'Pizza gigante 8 fatias + Coca-Cola 2 litros',           price:83.90,  available:true},
-      {id:'oferta-combo-galera',    externalCode:'O002', name:'Combo Galera (2 Pizzas Grandes)',     description:'Duas pizzas grandes de 6 fatias cada',                  price:189.00, available:true},
-      {id:'oferta-festa-casa',      externalCode:'O003', name:'Festa Em Casa (Pague 2 Leve 3)',      description:'3 pizzas de 8 fatias 35cm pelo preço de 2',             price:153.80, available:true},
-      {id:'oferta-gigante-catupiry',externalCode:'O004', name:'Pizza Gigante + Borda de Catupiry',   description:'Pizza gigante 8 fatias com borda recheada de catupiry', price:82.90,  available:true},
-      {id:'oferta-grande-guarana',  externalCode:'O005', name:'Pizza Grande + Guaraná Antarctica 2L',description:'Pizza grande 6 fatias + Guaraná Antarctica 2 litros',   price:79.90,  available:true},
+      {id:'oferta-gigante-coca',    externalCode:'O001', name:'Pizza Gigante + Coca 2L',             description:'Pizza gigante 8 fatias + Coca-Cola 2 litros',           price:83.90,  available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/6408d0e00295da3c1fa8f469/6408d0e00295da0bf9a8f4a9-1690826176915blob'},
+      {id:'oferta-combo-galera',    externalCode:'O002', name:'Combo Galera (2 Pizzas Grandes)',     description:'Duas pizzas grandes de 6 fatias cada',                  price:189.00, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/6408d0e00295da3c1fa8f469/6408d0e00295da53afa8f4a8-1690826123021blob'},
+      {id:'oferta-festa-casa',      externalCode:'O003', name:'Festa Em Casa (Pague 2 Leve 3)',      description:'3 pizzas de 8 fatias 35cm pelo preço de 2',             price:153.80, available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/6408d0e00295da3c1fa8f469/6408d0e00295dad0cca8f4ad-1690826158463blob'},
+      {id:'oferta-gigante-catupiry',externalCode:'O004', name:'Pizza Gigante + Borda de Catupiry',   description:'Pizza gigante 8 fatias com borda recheada de catupiry', price:82.90,  available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/6408d0e00295da3c1fa8f469/6408d0e00295da3729a8f4ab-1690826223777blob'},
+      {id:'oferta-grande-guarana',  externalCode:'O005', name:'Pizza Grande + Guaraná Antarctica 2L',description:'Pizza grande 6 fatias + Guaraná Antarctica 2 litros',   price:79.90,  available:true, image:'https://client-assets.anota.ai/produtos/5f05e41d0437bf002290567c/6408d0e00295da74f7a8f44f/6408d0e00295dac749a8f49e-1690825786832blob'},
     ]},
     { id:'cat-bebidas', name:'🥤 Bebidas', items:[
-      {id:'refri-600ml',externalCode:'D001', name:'Refrigerante 600ml',     description:'Coca-Cola, Guaraná, Sprite',     price:8.00, available:true},
-      {id:'refri-lata', externalCode:'D002', name:'Refrigerante Lata 350ml',description:'Coca-Cola, Guaraná, Sprite',     price:6.00, available:true},
-      {id:'agua',       externalCode:'D003', name:'Água Mineral 500ml',     description:'Água mineral sem gás gelada',    price:4.00, available:true},
-      {id:'suco',       externalCode:'D004', name:'Suco Natural',           description:'Laranja, limão ou maracujá',     price:9.00, available:true},
+      {id:'refri-600ml',externalCode:'D001', name:'Refrigerante 600ml',     description:'Coca-Cola, Guaraná, Sprite',     price:8.00, available:true, image:'https://legacy-assets.anota.ai/produtos/1675969348779a40adfcd-2d48-4178-8d0f-41c5e2f59616'},
+      {id:'refri-lata', externalCode:'D002', name:'Refrigerante Lata 350ml',description:'Coca-Cola, Guaraná, Sprite',     price:6.00, available:true, image:'https://legacy-assets.anota.ai/produtos/1675969346435965c7a1b-1e39-4add-a41f-b04845a73dc3'},
+      {id:'agua',       externalCode:'D003', name:'Água Mineral 500ml',     description:'Água mineral sem gás gelada',    price:4.00, available:true, image:''},
+      {id:'suco',       externalCode:'D004', name:'Suco Natural',           description:'Laranja, limão ou maracujá',     price:9.00, available:true, image:''},
     ]},
   ];
 }

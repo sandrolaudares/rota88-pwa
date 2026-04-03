@@ -12,8 +12,8 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
 
-  <!-- Logo como favicon inline -->
-  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0QA/wD/AP+gvaeTAAAAB3RJTUUH5gEeBgwqpFpRLAAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMi0wMS0zMFQwNjoxMjo0MiswMDowMJ+UuugAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjItMDEtMzBUMDY6MTI6NDIrMDA6MDDuyQJUAAAA..." />
+  <link rel="icon" type="image/avif" href="logo.avif" />
+  <link rel="apple-touch-icon" href="logo.avif" />
 </head>
 <body>
 
@@ -26,10 +26,7 @@
     <!-- Header Rota 88 -->
     <header class="home-header">
       <div class="logo-wrapper">
-        <img id="brandLogo" src="https://www.genspark.ai/api/files/s/cwjuZruw" alt="Rota 88" class="brand-logo" onerror="this.style.display='none';document.getElementById('brandLogoFallback').style.display='flex'" />
-        <div id="brandLogoFallback" class="brand-logo-fallback" style="display:none">
-          <span class="brand-r">R</span><span class="brand-88">88</span>
-        </div>
+        <img id="brandLogo" src="logo.avif" alt="Rota 88" class="brand-logo" />
       </div>
       <div class="header-info">
         <h1 class="brand-name">ROTA 88</h1>
@@ -55,8 +52,7 @@
 
       <button id="panicBtn" class="panic-button" onclick="App.handlePanicButton()">
         <div class="panic-inner">
-          <img id="panicLogo" src="https://www.genspark.ai/api/files/s/cwjuZruw" alt="Rota 88" class="panic-logo" onerror="this.style.display='none';document.getElementById('panicLogoEmoji').style.display='block'" />
-          <span id="panicLogoEmoji" class="panic-logo-emoji" style="display:none">🍕</span>
+          <img id="panicLogo" src="logo.avif" alt="Rota 88" class="panic-logo" />
           <div class="panic-text">
             <span class="panic-title">PIZZA PANIC</span>
             <span class="panic-subtitle" id="panicSubtitle">Toque para pedir!</span>
@@ -87,9 +83,9 @@
     <!-- Info do estabelecimento -->
     <footer class="home-footer">
       <div class="footer-info">
-        <span>📍 Rua Servílio de Moro, 176 · Barreiro</span>
-        <span>📞 (31) 3646-3214</span>
-        <span>🚚 Entrega: R$ 5,00</span>
+        <div class="footer-row"><span class="footer-icon">📍</span> Rua Servílio de Moro, 176 · Barreiro</div>
+        <div class="footer-row"><span class="footer-icon">📞</span> (31) 3646-3214</div>
+        <div class="footer-row"><span class="footer-icon">🚚</span> Entrega: R$ 5,00 · <span class="footer-icon">⏱️</span> ~45 min</div>
       </div>
     </footer>
   </div>
