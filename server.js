@@ -9,7 +9,14 @@
 const express = require('express');
 const cors = require('cors');
 const axios = require('axios');
+const fs = require('fs');
+const path = require('path');
 require('dotenv').config();
+
+function loadLocalCatalog() {
+  const raw = fs.readFileSync(path.join(__dirname, 'catalog.json'), 'utf-8');
+  return JSON.parse(raw);
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -147,7 +154,7 @@ app.get('/api/catalog', async (req, res) => {
   try {
     // Se não tiver merchantId configurado, retorna cardápio local
     if (!SAIPOS_CONFIG.merchantId) {
-      const localCatalog = require('./catalog.json');
+      const localCatalog = loadLocalCatalog();
       return res.json({
         source: 'local',
         message: 'Cardápio local (configure SAIPOS_MERCHANT_ID para buscar da API)',
@@ -178,7 +185,7 @@ app.get('/api/catalog', async (req, res) => {
     
     // Fallback para cardápio local
     try {
-      const localCatalog = require('./catalog.json');
+      const localCatalog = loadLocalCatalog();
       res.json({
         source: 'local_fallback',
         message: 'Usando cardápio local (erro ao buscar da API)',
