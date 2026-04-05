@@ -1012,6 +1012,129 @@ body {
   to { transform: translateX(-50%) translateY(0); opacity: 1; }
 }
 
+/* ════════════════════════════════════
+   INSTALL OVERLAY
+════════════════════════════════════ */
+.install-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 24px;
+  animation: fadeIn 0.4s ease;
+}
+.install-overlay.hidden { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.install-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--black-card);
+  border-radius: 24px;
+  padding: 40px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  border: 1.5px solid rgba(245,184,65,0.25);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 60px rgba(245,184,65,0.1);
+  animation: slideUp 0.4s ease;
+}
+
+.install-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 22px;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 24px rgba(245,184,65,0.35);
+}
+
+.install-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.install-subtitle {
+  font-size: 0.9rem;
+  color: var(--white-muted);
+  text-align: center;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+.install-btn-primary {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--black);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-gold);
+  margin-top: 8px;
+}
+.install-btn-primary:active { transform: scale(0.97); background: var(--gold-dark); }
+.install-btn-primary.hidden { display: none; }
+
+.install-btn-skip {
+  width: 100%;
+  padding: 13px;
+  background: transparent;
+  color: var(--white-muted);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.install-btn-skip:active { background: rgba(255,255,255,0.05); color: var(--white); }
+
+.install-ios, .install-generic {
+  width: 100%;
+  background: rgba(245,184,65,0.06);
+  border: 1px solid rgba(245,184,65,0.2);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-top: 4px;
+}
+.install-ios.hidden, .install-generic.hidden { display: none; }
+
+.ios-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--white);
+  padding: 6px 0;
+  line-height: 1.4;
+}
+.ios-step strong { color: var(--gold); }
+.ios-icon { font-size: 1.2rem; flex-shrink: 0; }
+
+.install-generic p {
+  font-size: 0.88rem;
+  color: var(--white-muted);
+  text-align: center;
+  line-height: 1.5;
+}
+.install-generic strong { color: var(--gold); }
+
 /* ─── UTILS ─── */
 .hidden { display: none !important; }
 

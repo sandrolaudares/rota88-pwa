@@ -331,6 +331,37 @@
 </div>
 
 <!-- ══════════════════════════════════════════
+     TELA DE INSTALAÇÃO PWA
+══════════════════════════════════════════ -->
+<div id="installOverlay" class="install-overlay hidden">
+  <div class="install-card">
+    <img src="logo.avif" alt="Rota 88" class="install-logo" />
+    <h2 class="install-title">Rota 88</h2>
+    <p class="install-subtitle">Instale o app na sua tela inicial para acesso rápido!</p>
+
+    <!-- Botão nativo (Android/Desktop Chrome) -->
+    <button id="installNativeBtn" class="install-btn-primary hidden" onclick="App.installPWA()">
+      📲 Instalar Aplicativo
+    </button>
+
+    <!-- Instruções iOS -->
+    <div id="installIosInstructions" class="install-ios hidden">
+      <p class="ios-step"><span class="ios-icon">📤</span> Toque em <strong>Compartilhar</strong></p>
+      <p class="ios-step"><span class="ios-icon">➕</span> Depois em <strong>Adicionar à Tela de Início</strong></p>
+    </div>
+
+    <!-- Instruções genérica (fallback) -->
+    <div id="installGenericInstructions" class="install-generic hidden">
+      <p>Abra o menu do navegador (⋮) e selecione <strong>"Instalar app"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</p>
+    </div>
+
+    <button class="install-btn-skip" onclick="App.dismissInstall()">
+      Continuar no navegador
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
      TOAST DE NOTIFICAÇÕES
 ══════════════════════════════════════════ -->
 <div id="toast" class="toast hidden"></div>

@@ -27,6 +27,79 @@ const CONFIG = {
 };
 
 // ═══════════════════════════════════════════════════
+// PWA INSTALL PROMPT
+// ═══════════════════════════════════════════════════
+let _deferredInstallPrompt = null;
+
+// Capture the native install prompt event (Chrome/Edge/Android)
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  _deferredInstallPrompt = e;
+  // If install overlay is visible, show the native install button
+  const nativeBtn = document.getElementById('installNativeBtn');
+  if (nativeBtn) nativeBtn.classList.remove('hidden');
+});
+
+// Detect if app is already installed (standalone mode)
+function isStandalone() {
+  return window.matchMedia('(display-mode: standalone)').matches
+    || window.navigator.standalone === true;
+}
+
+function isIos() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+}
+
+function shouldShowInstallPrompt() {
+  // Never show if already installed as PWA
+  if (isStandalone()) return false;
+  // Check if user has dismissed before
+  const dismissed = localStorage.getItem('rota88_install_dismissed');
+  if (dismissed) return false;
+  return true;
+}
+
+function showInstallOverlay() {
+  const overlay = document.getElementById('installOverlay');
+  if (!overlay) return;
+  overlay.classList.remove('hidden');
+
+  const nativeBtn = document.getElementById('installNativeBtn');
+  const iosInst = document.getElementById('installIosInstructions');
+  const genericInst = document.getElementById('installGenericInstructions');
+
+  if (_deferredInstallPrompt && nativeBtn) {
+    // Android / Desktop Chrome — show native install button
+    nativeBtn.classList.remove('hidden');
+  } else if (isIos()) {
+    // iOS Safari — show manual instructions
+    if (iosInst) iosInst.classList.remove('hidden');
+  } else {
+    // Other browsers — show generic instructions
+    if (genericInst) genericInst.classList.remove('hidden');
+  }
+}
+
+async function triggerNativeInstall() {
+  if (!_deferredInstallPrompt) return;
+  _deferredInstallPrompt.prompt();
+  const result = await _deferredInstallPrompt.userChoice;
+  _deferredInstallPrompt = null;
+  if (result.outcome === 'accepted') {
+    localStorage.setItem('rota88_install_dismissed', '1');
+    const overlay = document.getElementById('installOverlay');
+    if (overlay) overlay.classList.add('hidden');
+    toast('✅ App instalado!', 'success', 2500);
+  }
+}
+
+function dismissInstall() {
+  localStorage.setItem('rota88_install_dismissed', '1');
+  const overlay = document.getElementById('installOverlay');
+  if (overlay) overlay.classList.add('hidden');
+}
+
+// ═══════════════════════════════════════════════════
 // ESTADO
 // ═══════════════════════════════════════════════════
 const State = {
@@ -615,6 +688,10 @@ const App = {
   closeModal()    { document.getElementById('successModal')?.classList.add('hidden'); showScreen('homeScreen'); updateFavoritePreview(); },
   closeErrorModal(){ document.getElementById('errorModal')?.classList.add('hidden'); },
   sendWhatsApp()  { sendWhatsApp(); },
+
+  // PWA Install
+  installPWA()     { triggerNativeInstall(); },
+  dismissInstall() { dismissInstall(); },
 };
 
 // ═══════════════════════════════════════════════════
@@ -630,6 +707,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
+
+  // Show install prompt on first visit (after short delay for page to load)
+  setTimeout(() => {
+    if (shouldShowInstallPrompt()) showInstallOverlay();
+  }, 1200);
 
   console.log('🍕 Rota 88 PWA v5.1 | backend:', CONFIG.backendUrl);
 });
