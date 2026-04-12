@@ -13,6 +13,11 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
+// ═══════════════════════════════════════
+// GOOGLE SHEETS - Configuração
+// ═══════════════════════════════════════
+const GOOGLE_SHEETS_WEBHOOK_URL = process.env.GOOGLE_SHEETS_WEBHOOK_URL || '';
+
 function loadLocalCatalog() {
   const raw = fs.readFileSync(path.join(__dirname, 'catalog.json'), 'utf-8');
   return JSON.parse(raw);
@@ -228,12 +233,17 @@ app.post('/api/orders', async (req, res) => {
     if (!SAIPOS_CONFIG.idPartner || !SAIPOS_CONFIG.secret) {
       console.log('[Order] ⚠️ Modo demonstração (sem credenciais Saipos)');
       const mockOrderId = `MOCK-${Date.now()}`;
+      const demoPayload = buildSaiposPayload(orderData);
+
+      // Salva no Google Sheets (não bloqueia a resposta)
+      appendOrderToGoogleSheets(demoPayload, mockOrderId, 'demo').catch(() => {});
+
       return res.json({
         success: true,
         mode: 'demo',
         message: '⚠️ Pedido simulado (configure as credenciais Saipos no .env para envio real)',
         orderId: mockOrderId,
-        order: buildSaiposPayload(orderData),
+        order: demoPayload,
       });
     }
 
@@ -261,11 +271,16 @@ app.post('/api/orders', async (req, res) => {
 
     console.log('[Order] ✅ Pedido criado:', response.data);
 
+    const createdOrderId = response.data.id || response.data.orderId;
+
+    // Salva no Google Sheets (não bloqueia a resposta)
+    appendOrderToGoogleSheets(saiposPayload, createdOrderId, SAIPOS_CONFIG.mode).catch(() => {});
+
     res.json({
       success: true,
       mode: SAIPOS_CONFIG.mode,
       message: '✅ Pedido enviado para a Saipos com sucesso!',
-      orderId: response.data.id || response.data.orderId,
+      orderId: createdOrderId,
       data: response.data,
     });
 
@@ -473,6 +488,51 @@ function convertOpenDeliveryToSaipos(odOrder) {
 }
 
 // ═══════════════════════════════════════
+// GOOGLE SHEETS - Salvar Registro de Pedido
+// ═══════════════════════════════════════
+async function appendOrderToGoogleSheets(orderData, orderId, mode) {
+  if (!GOOGLE_SHEETS_WEBHOOK_URL) {
+    console.log('[Sheets] ⚠️ GOOGLE_SHEETS_WEBHOOK_URL não configurada - registro não salvo');
+    return;
+  }
+
+  try {
+    const items = (orderData.items || []).map(i =>
+      `${i.quantity}x ${i.desc_item || i.name || ''}`
+    ).join(', ');
+
+    const address = orderData.delivery_address
+      ? `${orderData.delivery_address.street}, ${orderData.delivery_address.number} - ${orderData.delivery_address.district}, ${orderData.delivery_address.city}/${orderData.delivery_address.state}`
+      : '';
+
+    const row = {
+      timestamp: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
+      orderId: orderId || '',
+      customerName: orderData.client_name || '',
+      customerPhone: orderData.client_phone || '',
+      items: items,
+      address: address,
+      paymentMethod: orderData.payment_method || '',
+      subtotal: orderData.subtotal || 0,
+      deliveryFee: orderData.delivery_fee || 0,
+      total: orderData.total || 0,
+      notes: orderData.notes || '',
+      source: orderData.source || 'PIZZA_PANIC_PWA',
+      mode: mode || 'unknown',
+    };
+
+    await axios.post(GOOGLE_SHEETS_WEBHOOK_URL, row, {
+      headers: { 'Content-Type': 'application/json' },
+      timeout: 10000,
+    });
+
+    console.log('[Sheets] ✅ Registro do pedido salvo no Google Sheets');
+  } catch (error) {
+    console.error('[Sheets] ❌ Erro ao salvar no Google Sheets:', error.message);
+  }
+}
+
+// ═══════════════════════════════════════
 // ROTA PRINCIPAL - Serve o PWA
 // ═══════════════════════════════════════
 app.get('/', (req, res) => {
@@ -497,6 +557,7 @@ app.listen(PORT, () => {
   console.log(`📋 Modo Saipos: ${SAIPOS_CONFIG.mode}`);
   console.log(`🔑 Credenciais: ${SAIPOS_CONFIG.idPartner ? '✅ Configuradas' : '⚠️ NÃO configuradas'}`);
   console.log(`🏪 Merchant ID: ${SAIPOS_CONFIG.merchantId || 'Não informado'}`);
+  console.log(`📊 Google Sheets: ${GOOGLE_SHEETS_WEBHOOK_URL ? '✅ Configurado' : '⚠️ NÃO configurado'}`);
   console.log('\n📡 Endpoints disponíveis:');
   console.log(`   GET  http://localhost:${PORT}/api/status`);
   console.log(`   POST http://localhost:${PORT}/api/auth/test`);
